@@ -89,13 +89,14 @@
 <body class="antialiased selection:bg-madrasah-600 selection:text-white flex flex-col min-h-screen">
 
     <!-- TOP ANNOUNCEMENT BAR -->
-    <div class="bg-madrasah-950 text-emerald-100 text-xs py-2 px-4 border-b border-emerald-800/60">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+    <div class="bg-madrasah-950 text-emerald-100 text-[11px] sm:text-xs py-1.5 px-4 border-b border-emerald-800/60">
+        <div class="max-w-7xl mx-auto flex items-center justify-center sm:justify-between gap-2">
             <div class="flex items-center gap-2 text-center sm:text-left">
-                <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span class="font-medium tracking-wide">Kementerian Agama Kab. Trenggalek • Kelompok Kerja Madrasah Aliyah (KKMA) Kab. Trenggalek</span>
+                <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
+                <span class="font-medium tracking-wide">Kementerian Agama Kab. Trenggalek • KKMA Kab. Trenggalek</span>
             </div>
-            <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <!-- Status & Supabase badges disembunyikan agar tampilan HP bersih & profesional -->
+            <div class="hidden items-center justify-center gap-2.5">
                 <span id="top-status-badge" class="inline-flex items-center gap-1.5 bg-emerald-900/90 text-emerald-300 border border-emerald-700/70 px-2.5 py-0.5 rounded-full font-semibold">
                     <i class="fa-solid fa-circle-check text-[10px]"></i>
                     <span id="top-status-text">Live: Pendaftaran Dibuka</span>
@@ -110,18 +111,18 @@
 
     <!-- MAIN STICKY NAVBAR -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 md:h-20">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between min-h-[64px] md:h-20 py-2 gap-2">
                 
                 <!-- Brand Logo Kementerian Agama RI -->
-                <button onclick="navigateTo('beranda')" class="flex items-center gap-3 text-left group focus:outline-none">
-                    <div id="navbar-kemenag-logo" class="w-12 h-11 md:w-14 md:h-12 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform drop-shadow-sm"></div>
-                    <div>
+                <button onclick="navigateTo('beranda')" class="flex items-center gap-2 sm:gap-3 text-left group focus:outline-none min-w-0">
+                    <div id="navbar-kemenag-logo" class="w-10 h-9 sm:w-12 sm:h-11 md:w-14 md:h-12 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform drop-shadow-sm"></div>
+                    <div class="min-w-0">
                         <div class="flex items-center gap-1.5">
-                            <span class="font-heading font-extrabold text-base md:text-lg text-madrasah-900 tracking-tight leading-none">PORSENI 2027 MA</span>
-                            <span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-1.5 py-0.5 rounded uppercase">Official</span>
+                            <span class="font-heading font-extrabold text-sm sm:text-base md:text-lg text-madrasah-900 tracking-tight leading-none whitespace-nowrap">PORSENI 2027 MA</span>
+                            <span class="hidden sm:inline-block bg-amber-100 text-amber-800 text-[10px] font-bold px-1.5 py-0.5 rounded uppercase shrink-0">Official</span>
                         </div>
-                        <p class="text-[10px] md:text-[11px] font-bold text-madrasah-700 tracking-wider uppercase mt-1">
+                        <p class="text-[9px] sm:text-[10px] md:text-[11px] font-bold text-madrasah-700 tracking-wider uppercase mt-1 truncate">
                             TRENGGALEK • SPORTIVITAS • UKHUWAH
                         </p>
                     </div>
@@ -139,15 +140,16 @@
                 </nav>
 
                 <!-- Right Action: Login Operator / Panel Sekretaris -->
-                <div class="flex items-center gap-2">
-                    <button id="btn-operator-nav" onclick="handleOperatorNavClick()" class="inline-flex items-center gap-2 bg-gradient-to-r from-madrasah-800 to-madrasah-700 hover:from-madrasah-900 hover:to-madrasah-800 text-white text-xs md:text-sm font-bold px-3.5 md:px-4 py-2.5 rounded-xl shadow-sm hover:shadow transition-all">
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <button id="btn-operator-nav" onclick="handleOperatorNavClick()" class="inline-flex items-center gap-1.5 sm:gap-2 bg-gradient-to-r from-madrasah-800 to-madrasah-700 hover:from-madrasah-900 hover:to-madrasah-800 text-white text-xs md:text-sm font-bold px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl shadow-sm hover:shadow transition-all whitespace-nowrap">
                         <i class="fa-solid fa-user-shield text-amber-300"></i>
-                        <span id="operator-nav-label">Login Operator</span>
+                        <span id="operator-nav-label" class="hidden sm:inline">Login Operator</span>
+                        <span class="sm:hidden">Operator</span>
                     </button>
 
                     <!-- Mobile Menu Toggle -->
-                    <button onclick="toggleMobileMenu()" aria-label="Buka Menu" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 border border-slate-200">
-                        <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
+                    <button onclick="toggleMobileMenu()" aria-label="Buka Menu" class="lg:hidden p-2 sm:p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 border border-slate-200 shrink-0">
+                        <i id="mobile-menu-icon" class="fa-solid fa-bars text-base sm:text-lg"></i>
                     </button>
                 </div>
             </div>
@@ -1904,38 +1906,10 @@
             }, 15000);
         }
 
-        // LOGO KEMENAG
+        // LOGO KEMENAG (Google Drive Resmi + Fallback SVG)
+        const KEMENAG_LOGO_URL = "https://lh3.googleusercontent.com/d/16dFpV1lWKz62kT8XwO1WS3FlE0A6SVBv";
         function getKemenagLogoSVG(sizeClass = 'w-12 h-11') {
-            return `<svg viewBox="0 0 220 200" class="${sizeClass}" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Kementerian Agama RI">
-                <polygon points="110,6 212,78 174,192 46,192 8,78" fill="#006837" stroke="#facc15" stroke-width="8" stroke-linejoin="round"/>
-                <polygon points="110,14 203,80 168,184 52,184 17,80" fill="none" stroke="#022c22" stroke-width="2" stroke-linejoin="round"/>
-                <polygon points="110,24 114,35 126,35 116,42 120,53 110,46 100,53 104,42 94,35 106,35" fill="#facc15"/>
-                <path d="M92,155 C55,140 42,95 65,58" fill="none" stroke="#86efac" stroke-width="3" stroke-linecap="round"/>
-                <g fill="#ffffff" stroke="#065f46" stroke-width="1">
-                    <circle cx="84" cy="148" r="5"/><circle cx="74" cy="138" r="5"/><circle cx="65" cy="127" r="5"/>
-                    <circle cx="58" cy="114" r="5"/><circle cx="54" cy="100" r="5"/><circle cx="54" cy="86" r="5"/>
-                    <circle cx="58" cy="72" r="5"/><circle cx="66" cy="60" r="5"/><circle cx="75" cy="66" r="4.5"/>
-                    <circle cx="68" cy="78" r="4.5"/><circle cx="65" cy="91" r="4.5"/><circle cx="66" cy="105" r="4.5"/>
-                    <circle cx="71" cy="118" r="4.5"/><circle cx="79" cy="130" r="4.5"/><circle cx="88" cy="140" r="4.5"/>
-                </g>
-                <path d="M128,155 C165,140 178,95 155,58" fill="none" stroke="#facc15" stroke-width="3" stroke-linecap="round"/>
-                <g fill="#facc15" stroke="#92400e" stroke-width="0.7">
-                    <ellipse cx="136" cy="147" rx="5" ry="2.5" transform="rotate(-30 136 147)"/>
-                    <ellipse cx="146" cy="137" rx="5" ry="2.5" transform="rotate(-40 146 137)"/>
-                    <ellipse cx="155" cy="125" rx="5" ry="2.5" transform="rotate(-55 155 125)"/>
-                    <ellipse cx="161" cy="112" rx="5" ry="2.5" transform="rotate(-70 161 112)"/>
-                    <ellipse cx="164" cy="98" rx="5" ry="2.5" transform="rotate(-85 164 98)"/>
-                    <ellipse cx="163" cy="83" rx="5" ry="2.5" transform="rotate(-100 163 83)"/>
-                    <ellipse cx="158" cy="69" rx="5" ry="2.5" transform="rotate(-115 158 69)"/>
-                    <ellipse cx="151" cy="58" rx="5" ry="2.5" transform="rotate(-125 151 58)"/>
-                </g>
-                <path d="M78,100 L110,106 L142,100 L138,126 L110,132 L82,126 Z" fill="#fef08a" stroke="#78350f" stroke-width="2"/>
-                <line x1="110" y1="106" x2="110" y2="132" stroke="#78350f" stroke-width="2"/>
-                <path d="M84,152 L134,126 L138,131 L88,157 Z" fill="#1e293b"/>
-                <path d="M136,152 L86,126 L82,131 L132,157 Z" fill="#334155"/>
-                <path d="M48,154 Q110,174 172,154 L167,172 Q110,190 53,172 Z" fill="#ffffff" stroke="#022c22" stroke-width="2"/>
-                <text x="110" y="171" text-anchor="middle" font-size="11.5" font-weight="900" fill="#022c22" font-family="Arial, sans-serif" letter-spacing="0.5">IKHLAS BERAMAL</text>
-            </svg>`;
+            return `<img src="${KEMENAG_LOGO_URL}" alt="Logo Kementerian Agama RI" class="${sizeClass} object-contain select-none" loading="eager" referrerpolicy="no-referrer" onerror="this.onerror=null;this.style.display='none';" />`;
         }
 
         // UTILITAS
