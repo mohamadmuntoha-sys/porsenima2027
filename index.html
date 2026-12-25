@@ -573,9 +573,8 @@
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Peran Kontingen *</label>
-                        <select id="input-peran" onchange="toggleAtletFields()" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl">
+                        <select id="input-peran" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl font-semibold text-slate-800">
                             <option value="ATLET">ATLET / PESERTA LOMBA</option>
-                            <option value="OFFICIAL">OFFICIAL / PENDAMPING</option>
                         </select>
                     </div>
                     <div>
@@ -603,7 +602,6 @@
                             <select id="input-kelas" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl">
                                 <option value="X">Kelas X</option>
                                 <option value="XI">Kelas XI</option>
-                                <option value="Official">Official</option>
                             </select>
                         </div>
                     </div>
@@ -1420,14 +1418,14 @@
                     <div>
                         <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Peran & Jenis Kelamin *</label>
                         <div class="grid grid-cols-2 gap-2">
-                            <select id="op-p-peran" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl"><option value="ATLET">ATLET</option><option value="OFFICIAL">OFFICIAL</option></select>
+                            <select id="op-p-peran" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl"><option value="ATLET">ATLET</option></select>
                             <select id="op-p-jk" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl"><option value="L">Putra (L)</option><option value="P">Putri (P)</option></select>
                         </div>
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Kelas & Status Keabsahan *</label>
                         <div class="grid grid-cols-2 gap-2">
-                            <select id="op-p-kelas" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl"><option value="X">Kelas X</option><option value="XI">Kelas XI</option><option value="Official">Official</option></select>
+                            <select id="op-p-kelas" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl"><option value="X">Kelas X</option><option value="XI">Kelas XI</option></select>
                             <select id="op-p-status" class="w-full px-3 py-2 bg-emerald-50 border border-emerald-200 font-bold text-emerald-900 rounded-xl">
                                 <option value="Terverifikasi">Terverifikasi Sah</option>
                                 <option value="Menunggu Verifikasi">Menunggu Verifikasi</option>
@@ -1912,10 +1910,12 @@
             await processPendingSyncQueue();
             await forceRefreshFromCloud(true);
             setInterval(() => {
-                // Jangan auto-refresh saat Panel Operator sedang dibuka agar ketikan/editan tidak tertimpa
+                // Jangan auto-refresh saat Panel Operator atau halaman Pendaftaran sedang dibuka agar isian formulir tidak terganggu
                 const opView = document.getElementById('view-operator');
+                const regView = document.getElementById('view-pendaftaran');
                 const isEditingOperator = opView && !opView.classList.contains('hidden');
-                if (document.visibilityState === 'visible' && !isEditingOperator) {
+                const isEditingPendaftaran = regView && !regView.classList.contains('hidden');
+                if (document.visibilityState === 'visible' && !isEditingOperator && !isEditingPendaftaran) {
                     forceRefreshFromCloud(true);
                 }
             }, 15000);
@@ -2052,8 +2052,17 @@
                 allNomor.forEach(n => { html += `<option value="${escapeHTML(n)}">${escapeHTML(n)}</option>`; });
                 return html;
             };
-            ['input-nomor-lomba', 'op-p-nomor', 'juara-nomor-lomba'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = buildOptions(false); });
-            ['filter-peserta-cabang', 'filter-hasil-cabang'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = buildOptions(true); });
+            const setSelectPreserve = (id, includeAll = false) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const prevVal = el.value;
+                el.innerHTML = buildOptions(includeAll);
+                if (prevVal && Array.from(el.options).some(opt => opt.value === prevVal)) {
+                    el.value = prevVal;
+                }
+            };
+            ['input-nomor-lomba', 'op-p-nomor', 'juara-nomor-lomba'].forEach(id => setSelectPreserve(id, false));
+            ['filter-peserta-cabang', 'filter-hasil-cabang'].forEach(id => setSelectPreserve(id, true));
             const heroCab = document.getElementById('hero-stat-cabang');
             const headCab = document.getElementById('cabang-header-count');
             if (heroCab) heroCab.innerHTML = `${appState.cabang.length} <span class="text-sm font-bold text-white">(${allNomor.length} No)</span>`;
@@ -3314,8 +3323,10 @@
             window.addEventListener('online', () => { processPendingSyncQueue(); forceRefreshFromCloud(true); });
             document.addEventListener('visibilitychange', () => {
                 const opView = document.getElementById('view-operator');
+                const regView = document.getElementById('view-pendaftaran');
                 const isEditingOperator = opView && !opView.classList.contains('hidden');
-                if (document.visibilityState === 'visible' && !isEditingOperator) {
+                const isEditingPendaftaran = regView && !regView.classList.contains('hidden');
+                if (document.visibilityState === 'visible' && !isEditingOperator && !isEditingPendaftaran) {
                     processPendingSyncQueue();
                     forceRefreshFromCloud(true);
                 }
