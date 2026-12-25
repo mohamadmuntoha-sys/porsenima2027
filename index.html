@@ -2591,27 +2591,165 @@
 
         function downloadIdCardPNG(p) {
             const canvas = document.createElement('canvas');
-            canvas.width = 720; canvas.height = 440;
+            const scale = 2;
+            const W = 720, H = 440;
+            canvas.width = W * scale;
+            canvas.height = H * scale;
             const ctx = canvas.getContext('2d');
-            ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 720, 440);
-            ctx.fillStyle = '#064e3b'; ctx.fillRect(0, 0, 720, 96);
-            ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 16px sans-serif'; ctx.fillText('KEMENTERIAN AGAMA KABUPATEN TRENGGALEK', 32, 38);
-            ctx.fillStyle = '#ffffff'; ctx.font = 'bold 22px sans-serif'; ctx.fillText('ID CARD RESMI PORSENI MA 2027', 32, 70);
-            ctx.strokeStyle = '#94a3b8'; ctx.setLineDash([6, 4]); ctx.strokeRect(36, 128, 150, 200); ctx.setLineDash([]);
-            ctx.fillStyle = '#64748b'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
-            ctx.fillText('FOTO 3x4', 111, 224); ctx.fillText('(BG MERAH)', 111, 244); ctx.textAlign = 'left';
-            ctx.fillStyle = '#065f46'; ctx.font = 'bold 15px sans-serif'; ctx.fillText(`${p.peran} • NO. REG: ${p.id}`, 216, 150);
-            ctx.fillStyle = '#0f172a'; ctx.font = 'bold 26px sans-serif'; ctx.fillText(p.nama, 216, 190);
-            ctx.fillStyle = '#334155'; ctx.font = '18px sans-serif'; ctx.fillText(`NISN : ${p.nisn}`, 216, 230); ctx.fillText(`Asal : ${p.madrasah}`, 216, 262);
-            ctx.fillStyle = '#047857'; ctx.font = 'bold 18px sans-serif'; ctx.fillText(`Lomba: ${p.nomorLomba}`, 216, 296);
-            ctx.fillStyle = '#475569'; ctx.font = '16px sans-serif'; ctx.fillText(`Status: ${p.status}`, 216, 330);
-            ctx.fillStyle = '#f1f5f9'; ctx.fillRect(0, 388, 720, 52);
-            ctx.fillStyle = '#64748b'; ctx.font = '14px sans-serif'; ctx.fillText('Panitia Pelaksana PORSENI MA Kabupaten Trenggalek Tahun 2027', 32, 420);
-            const link = document.createElement('a');
-            link.download = `IDCard_${p.id}_${p.nama.replace(/\s+/g, '_')}.png`;
-            link.href = canvas.toDataURL('image/png');
-            link.click();
-            showToast('ID Card PNG berhasil diunduh.', 'success');
+            ctx.scale(scale, scale);
+
+            const drawRoundedRect = (x, y, w, h, r) => {
+                ctx.beginPath();
+                ctx.moveTo(x + r, y);
+                ctx.arcTo(x + w, y, x + w, y + h, r);
+                ctx.arcTo(x + w, y + h, x, y + h, r);
+                ctx.arcTo(x, y + h, x, y, r);
+                ctx.arcTo(x, y, x + w, y, r);
+                ctx.closePath();
+            };
+
+            const renderCard = (logoImg = null) => {
+                // Background utama putih + sudut membulat + border hijau madrasah
+                ctx.save();
+                drawRoundedRect(2, 2, W - 4, H - 4, 22);
+                ctx.fillStyle = '#ffffff';
+                ctx.fill();
+                ctx.clip();
+
+                // Header hijau gradasi
+                const grad = ctx.createLinearGradient(0, 0, W, 0);
+                grad.addColorStop(0, '#064e3b');
+                grad.addColorStop(1, '#065f46');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, W, 102);
+
+                // Logo Kemenag (jika berhasil dimuat dengan CORS)
+                const textStartX = logoImg ? 112 : 34;
+                if (logoImg) {
+                    ctx.drawImage(logoImg, 30, 18, 66, 64);
+                }
+
+                // Teks Header
+                ctx.fillStyle = '#fcd34d';
+                ctx.font = 'bold 14px "Plus Jakarta Sans", sans-serif';
+                ctx.fillText('KEMENTERIAN AGAMA KAB. TRENGGALEK', textStartX, 42);
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 21px "Plus Jakarta Sans", sans-serif';
+                ctx.fillText('KARTU IDENTITAS PESERTA PORSENI MA 2027', textStartX, 74);
+
+                // Kotak Foto 3x4 (bg abu lembut + border putus-putus + sudut membulat)
+                drawRoundedRect(34, 134, 152, 212, 16);
+                ctx.fillStyle = '#f8fafc';
+                ctx.fill();
+                ctx.setLineDash([7, 5]);
+                ctx.strokeStyle = '#cbd5e1';
+                ctx.lineWidth = 2.5;
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                // Ikon siluet kepala & bahu sederhana
+                ctx.fillStyle = '#94a3b8';
+                ctx.beginPath();
+                ctx.arc(110, 200, 15, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(110, 240, 24, Math.PI, 0, false);
+                ctx.fill();
+
+                ctx.font = 'bold 12px "Inter", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('TEMPEL FOTO', 110, 268);
+                ctx.fillText('3x4', 110, 286);
+                ctx.fillText('(BG MERAH)', 110, 304);
+                ctx.textAlign = 'left';
+
+                // Badge Kuning ATLET • REG-...
+                const roleText = `${p.peran || 'ATLET'} • ${p.id}`;
+                ctx.font = 'bold 13px "Inter", sans-serif';
+                const badgeW = Math.max(150, ctx.measureText(roleText).width + 24);
+                drawRoundedRect(216, 136, badgeW, 28, 7);
+                ctx.fillStyle = '#fef3c7';
+                ctx.fill();
+                ctx.fillStyle = '#78350f';
+                ctx.fillText(roleText, 228, 155);
+
+                // Nama Lengkap Peserta
+                ctx.fillStyle = '#0f172a';
+                ctx.font = 'bold 26px "Plus Jakarta Sans", sans-serif';
+                ctx.fillText(p.nama, 216, 198, W - 246);
+
+                // Detail NISN, Madrasah, Cabang
+                ctx.font = '17px "Inter", sans-serif';
+                ctx.fillStyle = '#475569';
+                ctx.font = 'bold 17px "Inter", sans-serif';
+                ctx.fillText('NISN:', 216, 234);
+                ctx.font = '17px "Inter", sans-serif';
+                ctx.fillText(String(p.nisn || '-'), 270, 234);
+
+                ctx.font = 'bold 17px "Inter", sans-serif';
+                ctx.fillText('Madrasah:', 216, 264);
+                ctx.font = '17px "Inter", sans-serif';
+                ctx.fillText(String(p.madrasah || '-'), 306, 264, W - 336);
+
+                ctx.fillStyle = '#065f46';
+                ctx.font = 'bold 17px "Inter", sans-serif';
+                ctx.fillText(`Cabang: ${p.nomorLomba || '-'}`, 216, 296, W - 246);
+
+                // Badge Status Verifikasi berwarna
+                const isVer = p.status === 'Terverifikasi';
+                const isFix = p.status === 'Perlu Perbaikan';
+                const stText = p.status || 'Menunggu Verifikasi';
+                ctx.font = 'bold 13px "Inter", sans-serif';
+                const stW = ctx.measureText(stText).width + 38;
+                drawRoundedRect(216, 314, stW, 30, 15);
+                ctx.fillStyle = isVer ? '#d1fae5' : (isFix ? '#fee2e2' : '#fef3c7');
+                ctx.fill();
+                ctx.fillStyle = isVer ? '#065f46' : (isFix ? '#991b1b' : '#92400e');
+                ctx.beginPath();
+                ctx.arc(233, 329, 5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillText(stText, 245, 334);
+
+                // Footer Bar
+                ctx.fillStyle = '#f8fafc';
+                ctx.fillRect(0, 384, W, 56);
+                ctx.strokeStyle = '#e2e8f0';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(0, 384);
+                ctx.lineTo(W, 384);
+                ctx.stroke();
+
+                ctx.fillStyle = '#64748b';
+                ctx.font = '13px "Inter", sans-serif';
+                ctx.fillText('Panitia PORSENI MA Kab. Trenggalek 2027', 30, 417);
+                ctx.textAlign = 'right';
+                ctx.fillText('Sah bila distempel Panitia', W - 30, 417);
+                ctx.textAlign = 'left';
+
+                ctx.restore();
+
+                // Border luar hijau tebal membulat
+                drawRoundedRect(2, 2, W - 4, H - 4, 22);
+                ctx.strokeStyle = '#065f46';
+                ctx.lineWidth = 4;
+                ctx.stroke();
+
+                const link = document.createElement('a');
+                link.download = `IDCard_${p.id}_${p.nama.replace(/\s+/g, '_')}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                showToast('ID Card PNG berhasil diunduh.', 'success');
+            };
+
+            const img = new Image();
+            img.crossOrigin = 'anonymous';
+            let done = false;
+            const finish = (loadedImg) => { if (!done) { done = true; renderCard(loadedImg); } };
+            img.onload = () => finish(img);
+            img.onerror = () => finish(null);
+            setTimeout(() => finish(null), 1500);
+            img.src = KEMENAG_LOGO_URL;
         }
 
         async function openBerkasModal(id) {
