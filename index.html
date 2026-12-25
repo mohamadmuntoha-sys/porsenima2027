@@ -1249,7 +1249,7 @@
                 </div>
                 <div class="space-y-2.5">
                     <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider">Venue Pertandingan</h4>
-                    <p class="text-xs text-emerald-200/80 leading-relaxed">MAN 1 Trenggalek, MAN 2 Trenggalek, Stadion Menak Sopal Trenggalek, GOR Gajah Putih, Aula Kantor Kemenag Kab. Trenggalek, dan Masjid Agung Baiturrahman.</p>
+                    <p id="footer-venue-list" class="text-xs text-emerald-200/80 leading-relaxed">MAN 1 Trenggalek, MAN 2 Trenggalek, Stadion Menak Sopal Trenggalek, GOR Gajah Putih, Aula Kantor Kemenag Kab. Trenggalek, dan Masjid Agung Baiturrahman.</p>
                 </div>
                 <div class="space-y-2.5">
                     <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider">Kab. Trenggalek</h4>
@@ -2058,16 +2058,22 @@
         function applySettingsToUI() {
             const s = appState.settings;
             const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-            const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
+            const setVal = (id, val) => {
+                const el = document.getElementById(id);
+                // Jangan timpa input jika pengguna sedang fokus mengetik di kolom tersebut
+                if (el && document.activeElement !== el) el.value = val;
+            };
             setText('top-status-text', `Live: ${s.status}`);
             setText('card-reg-status', s.status);
             setText('card-reg-deadline', s.deadline);
-            setText('card-main-loc', s.venue);
-            setText('card-venue-title', (s.venue || 'MAN 1 TRENGGALEK').toUpperCase());
+            setText('card-venue-title', (s.venue || '').toUpperCase());
+            setText('card-main-loc', (s.venue || '').split('&')[0].trim());
             setText('info-event-dates', s.dates);
             setText('sambutan-nama', s.kakemenag);
             setText('footer-kontak', s.kontak);
-            setText('hero-stat-peserta', `${appState.peserta.length}`);
+            const uniqueVenues = [...new Set((appState.cabang || []).map(c => (c.venue || '').trim()).filter(Boolean))];
+            if (uniqueVenues.length > 0) setText('footer-venue-list', uniqueVenues.join(', ') + '.');
+            setText('hero-stat-peserta', appState.peserta.length);
             setVal('set-status', s.status);
             setVal('set-deadline', s.deadline);
             setVal('set-dates', s.dates);
