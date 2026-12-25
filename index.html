@@ -591,9 +591,12 @@
                     </div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">NISN (10 Digit) *</label>
-                        <input type="text" id="op-p-nisn" required inputmode="numeric" maxlength="10" pattern="\d{10}" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)" placeholder="10 digit NISN" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl">
-                    </div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Jenis Kelamin *</label>
+                            <select id="input-jk" required class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl">
+                                <option value="L">Putra (L)</option>
+                                <option value="P">Putri (P)</option>
+                            </select>
+                        </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Kelas *</label>
                             <select id="input-kelas" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl">
