@@ -587,16 +587,13 @@
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">NISN (10 Digit) *</label>
-                        <input type="text" id="input-nisn" required placeholder="Contoh: 0081234567" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl">
+                        <input type="text" id="input-nisn" required inputmode="numeric" maxlength="10" pattern="\d{10}" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)" placeholder="Contoh: 0081234567" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl">
                     </div>
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Jenis Kelamin *</label>
-                            <select id="input-jk" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl">
-                                <option value="L">Putra (L)</option>
-                                <option value="P">Putri (P)</option>
-                            </select>
-                        </div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">NISN (10 Digit) *</label>
+                        <input type="text" id="op-p-nisn" required inputmode="numeric" maxlength="10" pattern="\d{10}" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)" placeholder="10 digit NISN" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+                    </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Kelas *</label>
                             <select id="input-kelas" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl">
@@ -631,20 +628,21 @@
                         <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Nama Kepala Madrasah *</label>
                         <input type="text" id="input-kamad" required placeholder="Nama lengkap & gelar Kepala Madrasah" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl">
                     </div>
-                    <div class="md:col-span-3 bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <label class="text-xs font-extrabold text-slate-800 uppercase">
-                                <i class="fa-solid fa-file-arrow-up text-madrasah-700 mr-1"></i> Unggah Berkas: Lembar Print Out NISN (Maksimal 200 KB)
-                            </label>
-                            <span id="status-upload-printOutNisn" class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-500">Belum dipilih</span>
+                    <div class="md:col-span-3 bg-amber-50 p-4 rounded-xl border border-amber-300/80 flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center shrink-0 text-base">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
                         </div>
-                        <input type="file" id="file-printOutNisn" accept=".pdf,.jpg,.jpeg,.png,image/*" onchange="handleFileUploadChange(this, 'printOutNisn')" class="w-full text-xs bg-white border border-slate-200 rounded-xl p-2">
-                        <p id="filename-printOutNisn" class="text-[11px] text-slate-500"></p>
+                        <div class="text-xs md:text-sm text-amber-950 leading-relaxed">
+                            <p class="font-extrabold uppercase tracking-wide text-amber-900">Informasi Penting Verifikasi Berkas (Wajib Dibaca)</p>
+                            <p class="mt-0.5">
+                                Saat <strong>Verifikasi Technical Meeting (TM)</strong>, setiap kontingen <strong>WAJIB membawa berkas fisik:</strong> <strong>Print Out NISN</strong>, <strong>Kartu Pelajar</strong>, dan <strong>Surat Keterangan Resmi dari Kepala Madrasah</strong> bagi murid yang belum memiliki Kartu Pelajar.
+                            </p>
+                        </div>
                     </div>
                     <div class="md:col-span-3 flex flex-wrap items-center justify-between gap-3 pt-2">
                         <div class="flex flex-wrap gap-3 text-xs text-slate-600">
                             <label class="inline-flex items-center gap-1.5"><input type="checkbox" name="berkas" value="Surat Tugas" checked class="rounded text-madrasah-700"> Surat Tugas Kamad</label>
-                            <label class="inline-flex items-center gap-1.5"><input type="checkbox" name="berkas" value="Akta & Rapor" checked class="rounded text-madrasah-700"> Akta & Rapor Siap Verifikasi</label>
+                            <label class="inline-flex items-center gap-1.5"><input type="checkbox" name="berkas" value="Berkas Fisik TM" checked class="rounded text-madrasah-700"> Siap Bawa Berkas Fisik saat TM</label>
                         </div>
                         <button type="submit" id="btn-submit-peserta" class="bg-madrasah-700 hover:bg-madrasah-800 text-white font-extrabold text-sm px-6 py-3 rounded-xl shadow-md transition">
                             <i class="fa-solid fa-paper-plane mr-1.5"></i> <span id="btn-submit-peserta-label">Simpan & Daftarkan Peserta</span>
@@ -957,7 +955,7 @@
                         <input type="hidden" id="edit-juara-id" value="">
                         <div>
                             <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Nomor Cabang Lomba *</label>
-                            <select id="juara-nomor-lomba" required class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl"></select>
+                            <select id="juara-nomor-lomba" onchange="updateJuaraAtletSuggestions()" required class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl"></select>
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Peringkat Kejuaraan *</label>
@@ -972,7 +970,9 @@
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Nama Atlet / Tim Pemenang *</label>
-                            <input type="text" id="juara-nama-pemenang" required placeholder="Nama atlet / regu pemenang" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl">
+                            <input list="juara-atlet-list" id="juara-nama-pemenang" oninput="autoFillJuaraMadrasah()" required placeholder="Pilih dari pendaftar / ketik..." class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl">
+                            <datalist id="juara-atlet-list"></datalist>
+                            <p id="juara-atlet-hint" class="text-[10px] text-madrasah-700 font-semibold mt-1"></p>
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Asal Madrasah *</label>
@@ -1367,22 +1367,15 @@
         </div>
     </div>
 
-    <div id="modal-berkas" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'modal-berkas')">
-        <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
-            <div class="bg-gradient-to-r from-madrasah-900 to-madrasah-800 px-6 py-4 text-white flex items-center justify-between shrink-0">
-                <div>
-                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-300 block">VERIFIKASI BERKAS DIGITAL PESERTA</span>
-                    <h3 id="berkas-modal-title" class="font-heading font-extrabold text-lg">Nama Peserta — Asal Madrasah</h3>
-                </div>
-                <button onclick="closeModal('modal-berkas')" class="text-emerald-200 hover:text-white p-1.5"><i class="fa-solid fa-xmark text-xl"></i></button>
+    <div id="modal-alert" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'modal-alert')">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-amber-200 space-y-4 text-center">
+            <div class="w-14 h-14 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto text-2xl"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <div>
+                <h3 id="alert-modal-title" class="font-heading font-extrabold text-lg text-slate-900">Peringatan Data Ganda</h3>
+                <p id="alert-modal-message" class="text-xs md:text-sm text-slate-600 mt-2 leading-relaxed whitespace-pre-line"></p>
             </div>
-            <div id="berkas-modal-body" class="p-6 overflow-y-auto space-y-5 bg-slate-50"></div>
-            <div class="bg-white px-6 py-3.5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
-                <span id="berkas-modal-status-info" class="text-xs font-semibold text-slate-600">Status saat ini: -</span>
-                <div class="flex items-center gap-2">
-                    <button id="btn-verify-from-berkas" class="hidden px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm"><i class="fa-solid fa-circle-check mr-1"></i> Sahkan & Verifikasi Peserta</button>
-                    <button onclick="closeModal('modal-berkas')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-200 hover:bg-slate-300 text-slate-800">Tutup</button>
-                </div>
+            <div class="pt-2">
+                <button onclick="closeModal('modal-alert')" class="w-full py-2.5 rounded-xl text-sm font-extrabold bg-madrasah-700 hover:bg-madrasah-800 text-white shadow transition">Mengerti, Tutup</button>
             </div>
         </div>
     </div>
@@ -1447,9 +1440,8 @@
                             <input type="text" id="op-p-kamad" required placeholder="Kepala Madrasah" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl">
                         </div>
                     </div>
-                    <div class="md:col-span-2">
-                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Unggah / Ganti Lembar Print Out NISN (Maksimal 200 KB, Opsional)</label>
-                        <input type="file" id="op-file-nisn" accept=".pdf,.jpg,.jpeg,.png,image/*" class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl p-2">
+                    <div class="md:col-span-2 bg-amber-50 p-3 rounded-xl border border-amber-200 text-xs text-amber-950">
+                        <i class="fa-solid fa-circle-info text-amber-600 mr-1"></i> <strong>Verifikasi Berkas Fisik TM:</strong> Pastikan peserta membawa <strong>Print Out NISN</strong>, <strong>Kartu Pelajar</strong>, atau <strong>Surat Keterangan Resmi dari Kepala Madrasah</strong> bagi yang belum memiliki Kartu Pelajar.
                     </div>
                 </div>
                 <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-2">
@@ -1949,12 +1941,32 @@
         function closeModal(id) { const el = document.getElementById(id); if (el) el.classList.add('hidden'); }
         function closeModalOnBackdrop(e, id) { if (e.target && e.target.id === id) closeModal(id); }
 
-        function toggleMobileMenu() {
-            const menu = document.getElementById('mobile-menu');
-            const icon = document.getElementById('mobile-menu-icon');
-            if (!menu) return;
-            menu.classList.toggle('hidden');
-            if (icon) icon.className = menu.classList.contains('hidden') ? 'fa-solid fa-bars text-lg' : 'fa-solid fa-xmark text-lg';
+        function showAlertModal(title, message) {
+            const titleEl = document.getElementById('alert-modal-title');
+            const msgEl = document.getElementById('alert-modal-message');
+            if (titleEl) titleEl.textContent = title || 'Peringatan';
+            if (msgEl) msgEl.textContent = message || '';
+            openModal('modal-alert');
+        }
+
+        function validateNisnUnique(nisnRaw, excludeId = '') {
+            const nisnClean = String(nisnRaw || '').replace(/\D/g, '');
+            if (nisnClean.length !== 10) {
+                showAlertModal(
+                    'NISN Tidak Valid',
+                    'NISN wajib diisi tepat 10 digit angka sesuai aturan resmi NISN (tanpa spasi, titik, atau huruf).'
+                );
+                return { ok: false, nisn: nisnClean };
+            }
+            const dup = appState.peserta.find(x => String(x.id) !== String(excludeId) && String(x.nisn || '').replace(/\D/g, '') === nisnClean);
+            if (dup) {
+                showAlertModal(
+                    'Peringatan: NISN Sudah Terdaftar!',
+                    `NISN ${nisnClean} sudah terdaftar sebelumnya atas nama:\n\n• Nama: ${dup.nama}\n• Madrasah: ${dup.madrasah}\n• Cabang: ${dup.nomorLomba}\n• No. Reg: ${dup.id}\n\nSesuai ketentuan PORSENI MA 2027, setiap peserta hanya boleh terdaftar pada 1 (satu) cabang/nomor lomba.`
+                );
+                return { ok: false, nisn: nisnClean };
+            }
+            return { ok: true, nisn: nisnClean };
         }
 
         function navigateTo(viewName) {
@@ -1980,6 +1992,16 @@
         function scrollToFormPendaftaran() {
             const card = document.getElementById('form-pendaftaran-card');
             if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            if (!menu) return;
+            const isHidden = menu.classList.toggle('hidden');
+            if (icon) {
+                icon.className = isHidden ? 'fa-solid fa-bars text-base sm:text-lg' : 'fa-solid fa-xmark text-base sm:text-lg';
+            }
         }
 
         // AUTH OPERATOR
@@ -2149,13 +2171,21 @@
         async function handleSavePeserta(e) {
             e.preventDefault();
             if (isSavingPeserta) return;
+
+            const editId = document.getElementById('edit-peserta-id').value;
+            const nisnInput = document.getElementById('input-nisn').value.trim();
+            const cekNisn = validateNisnUnique(nisnInput, editId);
+            if (!cekNisn.ok) {
+                document.getElementById('input-nisn')?.focus();
+                return;
+            }
+
             isSavingPeserta = true;
             const btn = document.getElementById('btn-submit-peserta');
             const banner = document.getElementById('form-feedback-banner');
             if (btn) btn.disabled = true;
 
             try {
-                const editId = document.getElementById('edit-peserta-id').value;
                 const existing = editId ? appState.peserta.find(x => x.id === editId) : null;
                 const docPrintNisn = uploadedFilesBuffer.printOutNisn || (existing && existing.dokumen ? existing.dokumen.printOutNisn : null);
                 const newId = editId || `REG-${Date.now().toString().slice(-6)}`;
@@ -2165,15 +2195,7 @@
                     peran: document.getElementById('input-peran').value,
                     nomorLomba: document.getElementById('input-nomor-lomba').value,
                     nama: document.getElementById('input-nama').value.trim(),
-                    nisn: document.getElementById('input-nisn').value.trim(),
-                    jk: document.getElementById('input-jk').value,
-                    tempatLahir: document.getElementById('input-tempat-lahir').value.trim(),
-                    tglLahir: document.getElementById('input-tgl-lahir').value,
-                    kelas: document.getElementById('input-kelas').value,
-                    tb: document.getElementById('input-tb').value.trim(),
-                    bb: document.getElementById('input-bb').value.trim(),
-                    wa: document.getElementById('input-wa').value.trim(),
-                    kamad: document.getElementById('input-kamad').value.trim(),
+                    nisn: cekNisn.nisn,
                     dokumen: docPrintNisn ? { printOutNisn: docPrintNisn } : null,
                     hasNisnDoc: Boolean(docPrintNisn && docPrintNisn.name),
                     nisnDocName: docPrintNisn ? docPrintNisn.name : '',
@@ -2390,14 +2412,13 @@
             }
             tbody.innerHTML = filtered.map(p => {
                 const isNew = p.id === lastAddedPesertaId;
-                const docCount = countUploadedDocs(p);
                 return `
                 <tr class="${isNew ? 'bg-emerald-50/70' : 'hover:bg-slate-50'}">
                     <td class="py-3 px-3 font-mono text-xs font-bold text-slate-700">${escapeHTML(p.id)}${isNew ? '<span class="ml-1 bg-emerald-600 text-white text-[9px] px-1.5 py-0.5 rounded uppercase">Baru</span>' : ''}</td>
                     <td class="py-3 px-3"><div class="font-bold text-slate-900">${escapeHTML(p.nama)}</div><div class="text-[11px] text-slate-500">NISN: ${escapeHTML(p.nisn)} • ${p.jk === 'P' ? 'Putri' : 'Putra'} • Kelas ${escapeHTML(p.kelas || '-')}</div></td>
                     <td class="py-3 px-3 font-semibold text-slate-800">${escapeHTML(p.madrasah)}</td>
                     <td class="py-3 px-3"><span class="text-xs font-semibold text-madrasah-900 bg-madrasah-50 border border-madrasah-200 px-2 py-0.5 rounded-md">${escapeHTML(p.nomorLomba)}</span></td>
-                    <td class="py-3 px-3"><button onclick="openBerkasModal('${escapeHTML(p.id)}')" class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-lg ${docCount > 0 ? 'bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100' : 'bg-slate-100 text-slate-500'}"><i class="fa-solid fa-file-lines"></i> NISN (${docCount}/1)</button></td>
+                    <td class="py-3 px-3"><span class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-900 border border-amber-200"><i class="fa-solid fa-clipboard-check"></i> Fisik TM</span></td>
                     <td class="py-3 px-3">${getStatusBadgeHTML(p.status)}</td>
                     <td class="py-3 px-3 text-right whitespace-nowrap space-x-1">
                         <button onclick="openIdCardModal('${escapeHTML(p.id)}')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-900"><i class="fa-solid fa-id-card"></i> ID Card</button>
@@ -2796,8 +2817,8 @@
             setText('op-stat-total', appState.peserta.length);
             setText('op-stat-verified', appState.peserta.filter(p => p.status === 'Terverifikasi').length);
             setText('op-stat-pending', appState.peserta.filter(p => p.status === 'Menunggu Verifikasi').length);
-            setText('op-stat-juara', appState.juara.length);
-
+            document.getElementById('op-stat-juara').textContent = appState.juara.length;
+            updateJuaraAtletSuggestions();
             const opPesertaTbody = document.getElementById('op-peserta-tbody');
             if (opPesertaTbody) {
                 const q = (document.getElementById('op-search-peserta')?.value || '').toLowerCase();
@@ -3007,6 +3028,12 @@
         async function handleSaveOpPeserta(e) {
             e.preventDefault();
             const editId = document.getElementById('op-edit-peserta-id').value;
+            const nisnInput = document.getElementById('op-p-nisn').value.trim();
+            const cekNisn = validateNisnUnique(nisnInput, editId);
+            if (!cekNisn.ok) {
+                document.getElementById('op-p-nisn')?.focus();
+                return;
+            }
             const existing = editId ? appState.peserta.find(x => x.id === editId) : null;
             const fileInput = document.getElementById('op-file-nisn');
             let docNisn = existing && existing.dokumen ? existing.dokumen.printOutNisn : null;
@@ -3021,13 +3048,7 @@
             }
             const obj = {
                 id: editId || `REG-${Date.now().toString().slice(-6)}`,
-                nama: document.getElementById('op-p-nama').value.trim(), nisn: document.getElementById('op-p-nisn').value.trim(),
-                madrasah: document.getElementById('op-p-madrasah').value.trim(), nomorLomba: document.getElementById('op-p-nomor').value,
-                peran: document.getElementById('op-p-peran').value, jk: document.getElementById('op-p-jk').value,
-                kelas: document.getElementById('op-p-kelas').value, status: document.getElementById('op-p-status').value,
-                tempatLahir: document.getElementById('op-p-tempat').value.trim(), tglLahir: document.getElementById('op-p-tgl').value,
-                wa: document.getElementById('op-p-wa').value.trim(), kamad: document.getElementById('op-p-kamad').value.trim(),
-                dokumen: docNisn ? { printOutNisn: docNisn } : null, hasNisnDoc: Boolean(docNisn && docNisn.name),
+                nama: document.getElementById('op-p-nama').value.trim(), nisn: cekNisn.nisn,
                 nisnDocName: docNisn ? docNisn.name : '', nisnDocSize: docNisn ? docNisn.size : '', updatedAt: Date.now()
             };
             if (editId) { const idx = appState.peserta.findIndex(x => x.id === editId); if (idx !== -1) appState.peserta[idx] = obj; }
@@ -3074,6 +3095,37 @@
             document.getElementById('juara-form-title').textContent = 'Tambah Pemenang Lomba & Perolehan Medali';
             document.getElementById('btn-submit-juara-label').textContent = 'Simpan Hasil Juara';
             document.getElementById('btn-cancel-edit-juara').classList.add('hidden');
+            updateJuaraAtletSuggestions();
+        }
+
+        function updateJuaraAtletSuggestions() {
+            const selNomor = document.getElementById('juara-nomor-lomba');
+            const listEl = document.getElementById('juara-atlet-list');
+            const hintEl = document.getElementById('juara-atlet-hint');
+            if (!selNomor || !listEl) return;
+            const nomor = selNomor.value;
+            const matched = appState.peserta.filter(p => p.nomorLomba === nomor);
+            listEl.innerHTML = matched.map(p => `<option value="${escapeHTML(p.nama)}">${escapeHTML(p.madrasah)} • ${escapeHTML(p.status || 'Terdaftar')}</option>`).join('');
+            if (hintEl) {
+                hintEl.textContent = matched.length > 0
+                    ? `${matched.length} atlet terdaftar di nomor ini (pilih untuk isi madrasah otomatis).`
+                    : 'Belum ada atlet terdaftar di nomor ini (bisa ketik manual).';
+            }
+        }
+
+        function autoFillJuaraMadrasah() {
+            const selNomor = document.getElementById('juara-nomor-lomba');
+            const namaInput = document.getElementById('juara-nama-pemenang');
+            const madrasahInput = document.getElementById('juara-madrasah');
+            if (!selNomor || !namaInput || !madrasahInput) return;
+            const val = namaInput.value.trim().toLowerCase();
+            if (!val) return;
+            const found = appState.peserta.find(p =>
+                p.nomorLomba === selNomor.value && (p.nama || '').trim().toLowerCase() === val
+            );
+            if (found && found.madrasah) {
+                madrasahInput.value = found.madrasah;
+            }
         }
 
         async function deleteJuara(id) {
@@ -3297,7 +3349,7 @@
             resetPesertaForm, handleSavePeserta, editPeserta, confirmDeletePeserta, updateStatusPeserta,
             renderPesertaTable, setJadwalFilter, setPengFilter, openPengumumanModal, renderHasilView,
             openIdCardModal, openBerkasModal, renderOperatorTables, openOpPesertaModal, handleSaveOpPeserta,
-            handleSaveJuara, editJuara, cancelEditJuara, deleteJuara, handleSaveJadwal, editJadwal,
+            handleSaveJuara, editJuara, cancelEditJuara, updateJuaraAtletSuggestions, autoFillJuaraMadrasah, deleteJuara, handleSaveJadwal, editJadwal,
             cancelEditJadwal, deleteJadwal, handleSavePengumuman, editPengumuman, cancelEditPengumuman,
             deletePengumuman, handleSaveSettings, handleSavePanitia, editPanitia, cancelEditPanitia,
             deletePanitia, syncAllLatestData, confirmResetDemoData, exportDataCSV, exportBackupJSON,
