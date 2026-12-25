@@ -3417,6 +3417,7 @@
         }
 
         function exportAbsensiCabangCSV() {
+            if (!appState.isOperatorLoggedIn) { openModal('modal-login'); return; }
             const fCab = document.getElementById('op-filter-cabang')?.value || 'ALL';
             const list = fCab === 'ALL' ? appState.peserta : appState.peserta.filter(p => p.nomorLomba === fCab);
             const headers = ['No', 'No_Reg', 'Nama_Atlet', 'NISN', 'JK', 'Asal_Madrasah', 'Cabang_Nomor_Lomba', 'Kelas', 'Status', 'Tanda_Tangan'];
@@ -3429,6 +3430,7 @@
         }
 
         function openAbsensiModal() {
+            if (!appState.isOperatorLoggedIn) { openModal('modal-login'); return; }
             const fCab = document.getElementById('op-filter-cabang')?.value || 'ALL';
             const list = (fCab === 'ALL' ? appState.peserta : appState.peserta.filter(p => p.nomorLomba === fCab))
                 .slice().sort((a, b) => (a.nomorLomba || '').localeCompare(b.nomorLomba || '') || (a.madrasah || '').localeCompare(b.madrasah || ''));
@@ -3476,12 +3478,24 @@
                     </thead>
                     <tbody>${rowsHtml}</tbody>
                 </table>
-                <div class="mt-8 flex justify-end text-xs text-slate-800">
-                    <div class="text-center w-56">
-                        <p>Trenggalek, ...................... 2027</p>
-                        <p class="font-bold mt-1">Koordinator / Juri / Wasit</p>
-                        <div class="h-16"></div>
-                        <p class="border-t border-slate-800 pt-1 font-semibold">( __________________________ )</p>
+                <div class="mt-8 text-xs text-slate-800">
+                    <p class="text-right mb-3">Trenggalek, ...................... 2027</p>
+                    <div class="grid grid-cols-3 gap-6 text-center">
+                        <div>
+                            <p class="font-bold">Juri / Wasit 1</p>
+                            <div class="h-16"></div>
+                            <p class="border-t border-slate-800 pt-1 font-semibold">( ______________________ )</p>
+                        </div>
+                        <div>
+                            <p class="font-bold">Juri / Wasit 2</p>
+                            <div class="h-16"></div>
+                            <p class="border-t border-slate-800 pt-1 font-semibold">( ______________________ )</p>
+                        </div>
+                        <div>
+                            <p class="font-bold">Juri / Wasit 3</p>
+                            <div class="h-16"></div>
+                            <p class="border-t border-slate-800 pt-1 font-semibold">( ______________________ )</p>
+                        </div>
                     </div>
                 </div>
             `;
