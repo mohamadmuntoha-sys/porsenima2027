@@ -1912,7 +1912,12 @@
             await processPendingSyncQueue();
             await forceRefreshFromCloud(true);
             setInterval(() => {
-                if (document.visibilityState === 'visible') forceRefreshFromCloud(true);
+                // Jangan auto-refresh saat Panel Operator sedang dibuka agar ketikan/editan tidak tertimpa
+                const opView = document.getElementById('view-operator');
+                const isEditingOperator = opView && !opView.classList.contains('hidden');
+                if (document.visibilityState === 'visible' && !isEditingOperator) {
+                    forceRefreshFromCloud(true);
+                }
             }, 15000);
         }
 
@@ -3170,7 +3175,12 @@
             await initCloudStorage();
             window.addEventListener('online', () => { processPendingSyncQueue(); forceRefreshFromCloud(true); });
             document.addEventListener('visibilitychange', () => {
-                if (document.visibilityState === 'visible') { processPendingSyncQueue(); forceRefreshFromCloud(true); }
+                const opView = document.getElementById('view-operator');
+                const isEditingOperator = opView && !opView.classList.contains('hidden');
+                if (document.visibilityState === 'visible' && !isEditingOperator) {
+                    processPendingSyncQueue();
+                    forceRefreshFromCloud(true);
+                }
             });
         }
 
