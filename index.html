@@ -126,30 +126,26 @@
                             TRENGGALEK • SPORTIVITAS • UKHUWAH
                         </p>
                     </div>
-                <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
-                    <div class="sm:col-span-2">
-                        <input type="text" id="op-search-peserta" oninput="renderOperatorTables()" placeholder="Cari nama atlet, NISN, nomor registrasi, atau madrasah..." class="w-full px-3.5 py-2 text-xs md:text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-madrasah-600">
-                    </div>
-                    <div>
-                        <select id="op-filter-cabang" onchange="renderOperatorTables()" class="w-full px-3.5 py-2 text-xs md:text-sm bg-white border border-slate-200 rounded-xl font-semibold text-slate-700">
-                            <option value="ALL">Semua Cabang & Nomor</option>
-                        </select>
-                    </div>
-                    <div>
-                        <select id="op-filter-status" onchange="renderOperatorTables()" class="w-full px-3.5 py-2 text-xs md:text-sm bg-white border border-slate-200 rounded-xl font-semibold text-slate-700">
-                            <option value="ALL">Semua Status Keabsahan</option>
-                            <option value="Menunggu Verifikasi">Menunggu Verifikasi</option>
-                            <option value="Terverifikasi">Terverifikasi Sah</option>
-                            <option value="Perlu Perbaikan">Perlu Perbaikan</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="flex flex-wrap items-center justify-end gap-2">
-                    <button type="button" onclick="openAbsensiModal()" class="inline-flex items-center gap-2 bg-madrasah-700 hover:bg-madrasah-800 text-white text-xs font-extrabold px-4 py-2 rounded-xl shadow-sm transition">
-                        <i class="fa-solid fa-print"></i> Cetak Daftar Hadir / Absensi Juri
+                </button>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-1">
+                    <button onclick="navigateTo('beranda')" data-nav="beranda" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold text-madrasah-800 bg-madrasah-50 transition-colors">Beranda</button>
+                    <button onclick="navigateTo('informasi')" data-nav="informasi" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-madrasah-800 hover:bg-slate-100 transition-colors">Informasi</button>
+                    <button onclick="navigateTo('cabang')" data-nav="cabang" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-madrasah-800 hover:bg-slate-100 transition-colors">Cabang Lomba</button>
+                    <button onclick="navigateTo('pendaftaran')" data-nav="pendaftaran" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-madrasah-800 hover:bg-slate-100 transition-colors">Pendaftaran</button>
+                    <button onclick="navigateTo('jadwal')" data-nav="jadwal" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-madrasah-800 hover:bg-slate-100 transition-colors">Jadwal</button>
+                    <button onclick="navigateTo('pengumuman')" data-nav="pengumuman" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-madrasah-800 hover:bg-slate-100 transition-colors">Pengumuman</button>
+                    <button onclick="navigateTo('hasil')" data-nav="hasil" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-madrasah-800 hover:bg-slate-100 transition-colors">Hasil & Juara</button>
+                </nav>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="handleOperatorNavClick()" class="inline-flex items-center gap-1.5 sm:gap-2 bg-madrasah-700 hover:bg-madrasah-800 text-white text-xs sm:text-sm font-bold px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl shadow-sm transition-all">
+                        <i class="fa-solid fa-user-shield text-amber-300"></i>
+                        <span id="operator-nav-label">Login Operator</span>
                     </button>
-                    <button type="button" onclick="exportAbsensiCabangCSV()" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold px-4 py-2 rounded-xl shadow-sm transition">
-                        <i class="fa-solid fa-file-excel"></i> Unduh CSV Sesuai Cabang
+                    <button onclick="toggleMobileMenu()" class="lg:hidden inline-flex items-center justify-center p-2 rounded-xl text-slate-700 hover:bg-slate-100 border border-slate-200" aria-label="Menu">
+                        <i id="mobile-menu-icon" class="fa-solid fa-bars text-base sm:text-lg"></i>
                     </button>
                 </div>
             </div>
@@ -837,9 +833,14 @@
                     </div>
                     <button type="button" onclick="openOpPesertaModal()" class="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-sm transition shrink-0"><i class="fa-solid fa-user-plus"></i> + Tambah Atlet / Peserta</button>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
                     <div class="sm:col-span-2">
                         <input type="text" id="op-search-peserta" oninput="renderOperatorTables()" placeholder="Cari nama atlet, NISN, nomor registrasi, atau madrasah..." class="w-full px-3.5 py-2 text-xs md:text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-madrasah-600">
+                    </div>
+                    <div>
+                        <select id="op-filter-cabang" onchange="renderOperatorTables()" class="w-full px-3.5 py-2 text-xs md:text-sm bg-white border border-slate-200 rounded-xl font-semibold text-slate-700">
+                            <option value="ALL">Semua Cabang & Nomor</option>
+                        </select>
                     </div>
                     <div>
                         <select id="op-filter-status" onchange="renderOperatorTables()" class="w-full px-3.5 py-2 text-xs md:text-sm bg-white border border-slate-200 rounded-xl font-semibold text-slate-700">
@@ -849,6 +850,14 @@
                             <option value="Perlu Perbaikan">Perlu Perbaikan</option>
                         </select>
                     </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-end gap-2">
+                    <button type="button" onclick="openAbsensiModal()" class="inline-flex items-center gap-2 bg-madrasah-700 hover:bg-madrasah-800 text-white text-xs font-extrabold px-4 py-2 rounded-xl shadow-sm transition">
+                        <i class="fa-solid fa-print"></i> Cetak Daftar Hadir / Absensi Juri
+                    </button>
+                    <button type="button" onclick="exportAbsensiCabangCSV()" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold px-4 py-2 rounded-xl shadow-sm transition">
+                        <i class="fa-solid fa-file-excel"></i> Unduh CSV Sesuai Cabang
+                    </button>
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
