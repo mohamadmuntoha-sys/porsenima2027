@@ -2805,8 +2805,9 @@
             document.getElementById('confirm-message').textContent = `Hapus cabang lomba "${c.nama}" beserta venue dan juknisnya?`;
             document.getElementById('btn-confirm-yes').onclick = async () => {
                 appState.cabang = appState.cabang.filter(x => x.id !== id);
-                populateAllNomorDropdowns(); await syncPortalMetaToCloud(); refreshAllViews(); closeModal('modal-confirm');
-                showToast('Cabang lomba berhasil dihapus.', 'info');
+                if (supabaseClient) await supabaseClient.from('cabang').delete().eq('id', String(id));
+                populateAllNomorDropdowns(); await saveToIndexedDB(); refreshAllViews(); closeModal('modal-confirm');
+                showToast('Cabang lomba berhasil dihapus permanen.', 'info');
             };
             openModal('modal-confirm');
         }
@@ -2815,8 +2816,11 @@
             document.getElementById('confirm-message').textContent = 'Kembalikan daftar cabang, venue, dan juknis ke pengaturan standar awal DOMLAK?';
             document.getElementById('btn-confirm-yes').onclick = async () => {
                 appState.cabang = JSON.parse(JSON.stringify(DEFAULT_CABANG_LOMBA));
-                populateAllNomorDropdowns(); await syncPortalMetaToCloud(); refreshAllViews(); closeModal('modal-confirm');
-                showToast('Daftar cabang, venue, dan juknis dikembalikan ke standar awal.', 'info');
+                populateAllNomorDropdowns();
+                await syncPortalMetaToCloud();
+                refreshAllViews();
+                closeModal('modal-confirm');
+                showToast('Daftar cabang lomba dikembalikan ke standar awal.', 'info');
             };
             openModal('modal-confirm');
         }
@@ -2837,7 +2841,8 @@
             document.getElementById('op-p-tgl').value = p ? (p.tglLahir || '2008-08-17') : '2008-08-17';
             document.getElementById('op-p-wa').value = p ? (p.wa || '') : '';
             document.getElementById('op-p-kamad').value = p ? (p.kamad || '') : '';
-            document.getElementById('op-file-nisn').value = '';
+            const fileInput = document.getElementById('op-file-nisn');
+            if (fileInput) fileInput.value = '';
             openModal('modal-op-peserta');
         }
 
@@ -2851,9 +2856,9 @@
                 const file = fileInput.files[0];
                 if (file.size > 200 * 1024) { showToast('Ukuran file Print Out NISN maksimal 200 KB.', 'error'); return; }
                 docNisn = await new Promise((resolve) => {
-                    const r = new FileReader();
-                    r.onload = (ev) => resolve({ name: file.name, type: file.type, size: `${(file.size / 1024).toFixed(1)} KB`, dataUrl: ev.target.result });
-                    r.readAsDataURL(file);
+                    const reader = new FileReader();
+                    reader.onload = (ev) => resolve({ name: file.name, type: file.type, size: `${(file.size / 1024).toFixed(1)} KB`, dataUrl: ev.target.result });
+                    reader.readAsDataURL(file);
                 });
             }
             const obj = {
@@ -2913,7 +2918,13 @@
             document.getElementById('btn-cancel-edit-juara').classList.add('hidden');
         }
 
-        async function deleteJuara(id) { appState.juara = appState.juara.filter(x => x.id !== id); await syncPortalMetaToCloud(); refreshAllViews(); showToast('Data pemenang dihapus.', 'info'); }
+        async function deleteJuara(id) {
+            appState.juara = appState.juara.filter(x => x.id !== id);
+            if (supabaseClient) await supabaseClient.from('juara').delete().eq('id', String(id));
+            await saveToIndexedDB();
+            refreshAllViews();
+            showToast('Data pemenang dihapus permanen.', 'info');
+        }
 
         async function handleSaveJadwal(e) {
             e.preventDefault();
@@ -2954,7 +2965,13 @@
             document.getElementById('btn-cancel-edit-jadwal').classList.add('hidden');
         }
 
-        async function deleteJadwal(id) { appState.jadwal = appState.jadwal.filter(x => x.id !== id); await syncPortalMetaToCloud(); refreshAllViews(); showToast('Jadwal berhasil dihapus.', 'info'); }
+        async function deleteJadwal(id) {
+            appState.jadwal = appState.jadwal.filter(x => x.id !== id);
+            if (supabaseClient) await supabaseClient.from('jadwal').delete().eq('id', String(id));
+            await saveToIndexedDB();
+            refreshAllViews();
+            showToast('Jadwal berhasil dihapus permanen.', 'info');
+        }
 
         async function handleSavePengumuman(e) {
             e.preventDefault();
@@ -2991,7 +3008,13 @@
             document.getElementById('btn-cancel-edit-pengumuman').classList.add('hidden');
         }
 
-        async function deletePengumuman(id) { appState.pengumuman = appState.pengumuman.filter(x => x.id !== id); await syncPortalMetaToCloud(); refreshAllViews(); showToast('Pengumuman dihapus.', 'info'); }
+        async function deletePengumuman(id) {
+            appState.pengumuman = appState.pengumuman.filter(x => x.id !== id);
+            if (supabaseClient) await supabaseClient.from('pengumuman').delete().eq('id', String(id));
+            await saveToIndexedDB();
+            refreshAllViews();
+            showToast('Pengumuman dihapus permanen.', 'info');
+        }
 
         async function handleSaveSettings(e) {
             e.preventDefault();
