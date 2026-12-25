@@ -1713,9 +1713,12 @@
             try {
                 setSyncBadge('syncing', 'Menyimpan ke Supabase...');
                 const settingRows = Object.keys(appState.settings || {}).map(k => ({ kunci: k, nilai: String(appState.settings[k] ?? '') }));
-                if (settingRows.length > 0) await supabaseClient.from('pengaturan').upsert(settingRows, { onConflict: 'kunci' });
+                if (settingRows.length > 0) {
+                    const { error: errSet } = await supabaseClient.from('pengaturan').upsert(settingRows, { onConflict: 'kunci' });
+                    if (errSet) throw errSet;
+                }
 
-                await supabaseClient.from('cabang').delete().neq('id', '');
+                // Sinkronisasi Cabang, Venue & Juknis TM langsung via upsert (aman & real-time)
                 if (Array.isArray(appState.cabang) && appState.cabang.length > 0) {
                     const cabangRows = appState.cabang.map(c => ({
                         id: String(c.id), kategori: c.kategori || 'OLAHRAGA', nama: c.nama || '',
@@ -1723,28 +1726,34 @@
                         nomor: Array.isArray(c.nomor) ? c.nomor.join(', ') : String(c.nomor || ''),
                         juknis: c.juknis || ''
                     }));
-                    await supabaseClient.from('cabang').upsert(cabangRows, { onConflict: 'id' });
+                    const { error: errCab } = await supabaseClient.from('cabang').upsert(cabangRows, { onConflict: 'id' });
+                    if (errCab) throw errCab;
                 }
 
-                await supabaseClient.from('jadwal').delete().neq('id', '');
-                if (Array.isArray(appState.jadwal) && appState.jadwal.length > 0) await supabaseClient.from('jadwal').upsert(appState.jadwal, { onConflict: 'id' });
+                if (Array.isArray(appState.jadwal) && appState.jadwal.length > 0) {
+                    const { error: errJad } = await supabaseClient.from('jadwal').upsert(appState.jadwal, { onConflict: 'id' });
+                    if (errJad) throw errJad;
+                }
 
-                await supabaseClient.from('pengumuman').delete().neq('id', '');
-                if (Array.isArray(appState.pengumuman) && appState.pengumuman.length > 0) await supabaseClient.from('pengumuman').upsert(appState.pengumuman, { onConflict: 'id' });
+                if (Array.isArray(appState.pengumuman) && appState.pengumuman.length > 0) {
+                    const { error: errPeng } = await supabaseClient.from('pengumuman').upsert(appState.pengumuman, { onConflict: 'id' });
+                    if (errPeng) throw errPeng;
+                }
 
-                await supabaseClient.from('juara').delete().neq('id', '');
                 if (Array.isArray(appState.juara) && appState.juara.length > 0) {
                     const juaraRows = appState.juara.map(j => ({
                         id: String(j.id), nomor_lomba: j.nomorLomba || '', peringkat: j.peringkat || '',
                         nama: j.nama || '', madrasah: j.madrasah || '', catatan: j.catatan || ''
                     }));
-                    await supabaseClient.from('juara').upsert(juaraRows, { onConflict: 'id' });
+                    const { error: errJua } = await supabaseClient.from('juara').upsert(juaraRows, { onConflict: 'id' });
+                    if (errJua) throw errJua;
                 }
 
                 await supabaseClient.from('panitia').delete().gt('id', 0);
                 if (Array.isArray(appState.panitia) && appState.panitia.length > 0) {
                     const panitiaRows = appState.panitia.map(p => ({ jabatan: p.jabatan || '', nama: p.nama || '' }));
-                    await supabaseClient.from('panitia').insert(panitiaRows);
+                    const { error: errPan } = await supabaseClient.from('panitia').insert(panitiaRows);
+                    if (errPan) throw errPan;
                 }
 
                 setSyncBadge('cloud', 'Supabase Terhubung • Live');
@@ -1752,6 +1761,7 @@
             } catch (err) {
                 console.warn('Gagal sinkron metadata ke Supabase:', err);
                 setSyncBadge('local', 'Antrean Lokal Aktif');
+                showToast('Gagal menyimpan ke Supabase: ' + (err.message || err), 'error');
                 return false;
             }
         }
